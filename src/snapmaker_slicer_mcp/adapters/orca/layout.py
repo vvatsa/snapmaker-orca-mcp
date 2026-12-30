@@ -466,7 +466,7 @@ def _height_ranges(geometry: _Geometry, object_id: int, minimum: float, maximum:
 
 
 def adaptive_layer_profile(project_path: Path, object_id: int, config: JsonObject, quality: float) -> list[float]:
-    """Port the official 9bf2f18 adaptive profile algorithm without editing a file.
+    """Port the official 4e2cec3 adaptive profile algorithm without editing a file.
 
     Sources: ``Slicing.cpp::layer_height_profile_adaptive``,
     ``SlicingAdaptive.cpp::next_layer_height`` and ``SlicingParameters``. Quality

@@ -38,7 +38,7 @@ async def test_real_native_http_complete_workflow(native_engine, tmp_path):
             discovered = {tool.name for tool in (await session.list_tools()).tools}
             assert discovered == EXPECTED_TOOLS
             identity = await call(session, 'engine_status', check_updates=False)
-            assert identity['source_commit'] == '9bf2f18eaff7cc0655cbdeef6a215660085ecb0f'
+            assert identity['source_commit'] == '4e2cec3ab81a332c18b27d05e69ddbc63438189a'
 
             async def load(name):
                 source = make_project(tmp_path / (name + '.3mf'), config)

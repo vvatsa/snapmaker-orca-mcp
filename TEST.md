@@ -1,5 +1,20 @@
 # Validation and evidence
 
+## macOS 2.4.3 validation (2026-12-30)
+
+| Item | Value |
+| --- | --- |
+| App version | Snapmaker Orca **2.4.3**, official universal DMG, run on arm64 |
+| Operator-declared native source | `4e2cec3ab81a332c18b27d05e69ddbc63438189a` (tag `v2.4.3`) |
+| Executable SHA-256 | `710d9580024ec3ec63b3cb7d57b511a5061f01b7514e85aafbf7b19f1eb01656` |
+| Resources SHA-256 | `a3bd966d7e4937fbf369bdb974e52abdfb59041043849f407da058164a588740` |
+| Complete suite | 1503 executed, 0 skipped, 0 failures, 0 errors |
+
+The native fixtures now select `Generic PLA @U1 0.4 nozzle`; 2.4.3 has no plain
+`Generic PLA` preset. The seven settings new in this release have contract and
+persistence cases, not native toolpath coverage. Linux, GUI equivalence and
+physical printing were not validated. Older records below refer to 2.4.1.
+
 This record separates Python/MCP checks, real native slicing and physical printing. No printer operation or GUI-equivalence certification is implied by a passing test suite.
 
 ## Complete validation without skips (2026-10-26)

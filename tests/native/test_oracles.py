@@ -117,7 +117,7 @@ def test_required_completion_requires_current_identity_and_each_case_run_id():
     runner=runpy.run_path(str(Path(__file__).resolve().parents[2]/'scripts/run_native_regressions.py'))
     initial={'run_id':'current','test_source_commit':'a'*40,'test_source_dirty':False,'requested_engine':{'app':'/public/synthetic.app','source_commit':'b'*40}}
     data={**initial,'engine_run_id':'current','engine':{
-        'source_commit':'b'*40,'native_version':'2.4.1','executable_sha256':'c'*64,'resources_sha256':'d'*64,
+        'source_commit':'b'*40,'native_version':'2.4.3','executable_sha256':'c'*64,'resources_sha256':'d'*64,
         'executable':'/public/synthetic.app/Contents/MacOS/Snapmaker_Orca','resources':'/public/synthetic.app/Contents/Resources'},
         'cases':{key:{'status':'pass','run_id':'current'} for key in runner['EXPECTED']}}
     assert runner['complete'](data,initial)
@@ -149,7 +149,7 @@ def test_required_completion_accepts_batch_three_only_with_every_new_case():
                'test_source_dirty': False,
                'requested_engine': {'app': '/public/synthetic.app', 'source_commit': 'b' * 40}}
     data = {**initial, 'engine_run_id': 'this-run', 'engine': {
-        'source_commit': 'b' * 40, 'native_version': '2.4.1',
+        'source_commit': 'b' * 40, 'native_version': '2.4.3',
         'executable_sha256': 'c' * 64, 'resources_sha256': 'd' * 64,
         'executable': '/public/synthetic.app/Contents/MacOS/Snapmaker_Orca',
         'resources': '/public/synthetic.app/Contents/Resources'},

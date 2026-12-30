@@ -11,7 +11,7 @@ from ...application.contracts.projects import ProjectDocument
 from ...adapters.storage.revisions import StoredProjectDocument, FilesystemRevisionRepository
 from ...engine import Engine
 
-_ADAPTIVE_SOURCE = '9bf2f18eaff7cc0655cbdeef6a215660085ecb0f'
+_ADAPTIVE_SOURCE = '4e2cec3ab81a332c18b27d05e69ddbc63438189a'
 
 class NativeHost(Protocol):
     @property

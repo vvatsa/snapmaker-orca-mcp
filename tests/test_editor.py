@@ -10,7 +10,7 @@ import pytest
 
 from test_service import boundary
 
-NATIVE_SOURCE = '9bf2f18eaff7cc0655cbdeef6a215660085ecb0f'
+NATIVE_SOURCE = '4e2cec3ab81a332c18b27d05e69ddbc63438189a'
 
 
 def project(path):

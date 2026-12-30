@@ -65,7 +65,7 @@ uv run --frozen --extra test pytest tests -m "not native" -q --strict-markers \
 uv run --frozen --extra test python scripts/run_native_regressions.py \
   --all-tests \
   --app "/Applications/Snapmaker Orca.app" \
-  --source-commit 9bf2f18eaff7cc0655cbdeef6a215660085ecb0f \
+  --source-commit 4e2cec3ab81a332c18b27d05e69ddbc63438189a \
   --report .temp/native-regressions.json
 
 uv run --frozen python scripts/property_coverage.py \
@@ -139,7 +139,7 @@ sets the volumetric cap to 100 mm3/s; this is a synthetic isolation condition,
 not a material preset recommendation. Top/internal/first-layer speed fixtures
 disable cooling slowdown locally and keep the official volumetric limit.
 
-Current native catalog coverage is **15 of 699 properties**; **684 keys** still
+Current native catalog coverage is **15 of 706 properties**; **691 keys** still
 have no independent native semantic fixture. Finite values, one material and
 small geometries do not certify all combinations or physical print quality.
 
@@ -198,8 +198,8 @@ shape. `list_objects` includes each part's native subtype for inspection.
 5. Record the actual tested versions and remaining gaps in TEST.md before
    merging a validated batch. Printer execution is a separate operation.
 
-The baseline catalog is pinned to 2.4.1 / `9bf2f18eaff7cc0655cbdeef6a215660085ecb0f`:
-699 extracted keys. The legacy `_meta.unparsed_keys` field lists 91 of those
+The baseline catalog is pinned to 2.4.3 / `4e2cec3ab81a332c18b27d05e69ddbc63438189a`:
+706 extracted keys. The legacy `_meta.unparsed_keys` field lists 91 of those
 same keys without extracted label and tooltip text; their types are cataloged
 and they remain covered by the contract matrix. This field does not mean 91
 extra or unsupported settings. Existing unknown historical values can remain

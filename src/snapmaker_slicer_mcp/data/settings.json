@@ -2,28 +2,28 @@
  "_meta": {
   "repository": "Snapmaker/OrcaSlicer",
   "source": "src/libslic3r/PrintConfig.cpp",
-  "source_commit": "9bf2f18eaff7cc0655cbdeef6a215660085ecb0f",
-  "source_sha256": "da7478708cde8ee6a86a703c4b16717e91558e995d0c6225b2d577ede77616db",
+  "source_commit": "4e2cec3ab81a332c18b27d05e69ddbc63438189a",
+  "source_sha256": "8f46c73d30ced50bb8d2fe512bbce54e761dee0042b26a1f36f84a334585fad8",
   "source_dependencies": {
    "src/libslic3r/PrintConfig.cpp": {
-    "sha256": "da7478708cde8ee6a86a703c4b16717e91558e995d0c6225b2d577ede77616db",
-    "git_blob": "d41f4c0d8288f66b5cfff4af27863772401323da"
+    "sha256": "8f46c73d30ced50bb8d2fe512bbce54e761dee0042b26a1f36f84a334585fad8",
+    "git_blob": "32f6da7a388bb3101ecc6e4b10a27df124027cce"
    },
    "src/libslic3r/PrintConfig.hpp": {
-    "sha256": "cdb3576d9ae8d3e7e60b5db397ed6cb55df8d6fb807fc836845aa5565ac553a9",
-    "git_blob": "8b5b91770249b9f82e89652cd71b3f493da7af02"
+    "sha256": "cd1d60ab4611b32f84b2be3716d2f86eb43b13fc53b060dfefbb387005ae3415",
+    "git_blob": "57dbb45829089c5b6d79e95c78809cde1b83b8e6"
    },
    "src/libslic3r/ProjectSchemaVersion.cpp": {
     "sha256": "fd4ad441729b647c57f82b31444e4b664b303b5ef915d0fbb3603f44f7b8c1d9",
     "git_blob": "bc2f692dd26fbb67eab79b9b285651e32654f2dc"
    },
    "version.inc": {
-    "sha256": "50f0e44249693822e836268b621a22d98bf40e1ac33e305356ae248cfca04cbd",
-    "git_blob": "432be647af831c6bc0a727b3e46c5e3de3afad73"
+    "sha256": "9c7ad2da4ba3cd44a4d27d9ba5958ae0c969b538b25e8b0165d609d11376b02e",
+    "git_blob": "d550eb4e278d1fa1ad142267d62bc08823b74f93"
    }
   },
-  "native_version": "2.4.1",
-  "setting_count": 699,
+  "native_version": "2.4.3",
+  "setting_count": 706,
   "unparsed_keys": [
    "absolute_correction",
    "area_fill",
@@ -162,6 +162,7 @@
     "overhang_2_4_speed",
     "overhang_3_4_speed",
     "overhang_4_4_speed",
+    "overhang_totally_speed",
     "enable_overhang_speed",
     "slowdown_for_curled_perimeters",
     "default_acceleration",
@@ -171,6 +172,7 @@
     "initial_layer_acceleration",
     "bridge_acceleration",
     "travel_acceleration",
+    "travel_short_distance_acceleration",
     "sparse_infill_acceleration",
     "internal_solid_infill_acceleration",
     "accel_to_decel_enable",
@@ -1076,6 +1078,40 @@
   "nullable": false,
   "full_label": "Initial layer bed temperature"
  },
+ "cooling_perimeter_transition_distance": {
+  "label": "Perimeter transition distance",
+  "category": null,
+  "tooltip": "Distance in millimeters before the end of slowed perimeters where the original print speed is gradually restored. This prevents visible speed transitions at the end of perimeters.\n\nOnly applies when 'Consistent surface' cooling logic is selected.",
+  "unit": "mm",
+  "type": "coFloats",
+  "min": 0,
+  "max": 50,
+  "mode": "comDevelop",
+  "enum_values": null,
+  "enum_labels": null,
+  "default": "10.0",
+  "nullable": false
+ },
+ "cooling_slowdown_logic": {
+  "label": "Cooling slowdown logic",
+  "category": null,
+  "tooltip": "Determines how the printer slows down when minimum layer time isn't reached.\n\n'Uniform cooling' slows down all print features equally (current default behavior).\n\n'Consistent surface' prioritizes slowing infill and internal perimeters first, preserving external perimeter speed for better surface finish on glossy filaments. This helps reduce VFA (Vertical Fine Artifacts) and maintains consistent surface shine.",
+  "unit": null,
+  "type": "coEnums",
+  "min": null,
+  "max": null,
+  "mode": "comDevelop",
+  "enum_values": [
+   "uniform_cooling",
+   "consistent_surface"
+  ],
+  "enum_labels": [
+   "Uniform cooling",
+   "Consistent surface"
+  ],
+  "default": "(int)cslUniformCooling",
+  "nullable": false
+ },
  "cooling_tube_length": {
   "label": "Cooling tube length",
   "category": null,
@@ -1497,7 +1533,7 @@
   "mode": "comAdvanced",
   "enum_values": null,
   "enum_labels": null,
-  "default": "false",
+  "default": "true",
   "nullable": false
  },
  "dithering_local_z_infill": {
@@ -1805,6 +1841,20 @@
   "nullable": false,
   "flow_variant_domain": "process"
  },
+ "enable_overlap_area_carving": {
+  "label": "Carve overlaps by per-layer slice area",
+  "category": "Other",
+  "tooltip": "When enabled, overlaps between multi-extruder parts are carved with the new algorithm: on each layer, the part with the smaller slice area owns the overlap, keeping small details intact inside larger bodies. Developer option.",
+  "unit": null,
+  "type": "coBool",
+  "min": null,
+  "max": null,
+  "mode": "comDevelop",
+  "enum_values": null,
+  "enum_labels": null,
+  "default": "false",
+  "nullable": false
+ },
  "enable_pressure_advance": {
   "label": "Enable pressure advance",
   "category": null,
@@ -1970,6 +2020,20 @@
   "enum_values": null,
   "enum_labels": null,
   "default": "10",
+  "nullable": false
+ },
+ "external_infill_margin": {
+  "label": "Anchor solid infill by X mm",
+  "category": "Strength",
+  "tooltip": "This parameter grows the top/bottom/solid layers by the specified mm to anchor them into the sparse infill and support the perimeters above. Can be a %% of the width of the perimeters.",
+  "unit": "mm or %",
+  "type": "coFloatOrPercent",
+  "min": 0,
+  "max": null,
+  "mode": "comAdvanced",
+  "enum_values": null,
+  "enum_labels": null,
+  "default": null,
   "nullable": false
  },
  "extra_loading_move": {
@@ -4559,7 +4623,7 @@
    "Archimedean Chords",
    "Octagram Spiral"
   ],
-  "default": "ipMonotonic",
+  "default": "ipMonotonicLine",
   "nullable": false
  },
  "internal_solid_infill_speed": {
@@ -6141,7 +6205,7 @@
   "flow_variant_domain": "process"
  },
  "overhang_1_4_speed": {
-  "label": "(10%, 25%)",
+  "label": "10%",
   "category": "Speed",
   "tooltip": null,
   "unit": "mm/s or %",
@@ -6153,11 +6217,11 @@
   "enum_labels": null,
   "default": "FloatOrPercent{0., false}",
   "nullable": false,
-  "full_label": "(10%, 25%)",
+  "full_label": "10%",
   "flow_variant_domain": "process"
  },
  "overhang_2_4_speed": {
-  "label": "[25%, 50%)",
+  "label": "25%",
   "category": "Speed",
   "tooltip": null,
   "unit": "mm/s or %",
@@ -6169,11 +6233,11 @@
   "enum_labels": null,
   "default": "FloatOrPercent{0., false}",
   "nullable": false,
-  "full_label": "[25%, 50%)",
+  "full_label": "25%",
   "flow_variant_domain": "process"
  },
  "overhang_3_4_speed": {
-  "label": "[50%, 75%)",
+  "label": "50%",
   "category": "Speed",
   "tooltip": null,
   "unit": "mm/s or %",
@@ -6185,11 +6249,11 @@
   "enum_labels": null,
   "default": "FloatOrPercent{0., false}",
   "nullable": false,
-  "full_label": "[50%, 75%)",
+  "full_label": "50%",
   "flow_variant_domain": "process"
  },
  "overhang_4_4_speed": {
-  "label": "[75%, 100%)",
+  "label": "75%",
   "category": "Speed",
   "tooltip": null,
   "unit": "mm/s or %",
@@ -6201,7 +6265,7 @@
   "enum_labels": null,
   "default": "FloatOrPercent{0., false}",
   "nullable": false,
-  "full_label": "[75%, 100%)",
+  "full_label": "75%",
   "flow_variant_domain": "process"
  },
  "overhang_fan_speed": {
@@ -6290,6 +6354,50 @@
   "default": "50, true",
   "nullable": false,
   "full_label": "Overhang reversal threshold"
+ },
+ "overhang_threshold_participating_cooling": {
+  "label": "Overhang threshold for participating cooling",
+  "category": null,
+  "tooltip": "Decide which overhang part join the cooling function to slow down the speed. Expressed as percentage which indicates how much width of the line is without support from the lower layer. 100% means forcing cooling for all outer wall no matter how much overhang degree.",
+  "unit": null,
+  "type": "coEnums",
+  "min": null,
+  "max": null,
+  "mode": "comAdvanced",
+  "enum_values": [
+   "0%",
+   "10%",
+   "25%",
+   "50%",
+   "75%",
+   "100%"
+  ],
+  "enum_labels": [
+   "0%",
+   "10%",
+   "25%",
+   "50%",
+   "75%",
+   "100%"
+  ],
+  "default": "(int)Overhang_threshold_participating_cooling_bridge",
+  "nullable": false
+ },
+ "overhang_totally_speed": {
+  "label": "100%",
+  "category": "Speed",
+  "tooltip": "Speed of 100% overhang wall which has 0 overlap with the lower layer.",
+  "unit": "mm/s or %",
+  "type": "coFloatsOrPercents",
+  "min": 0,
+  "max": null,
+  "mode": "comAdvanced",
+  "enum_values": null,
+  "enum_labels": null,
+  "default": "FloatOrPercent{10., false}",
+  "nullable": false,
+  "full_label": "100%",
+  "flow_variant_domain": "process"
  },
  "pad_around_object": {
   "label": null,
@@ -9905,6 +10013,21 @@
   "enum_values": null,
   "enum_labels": null,
   "default": "12.",
+  "nullable": false,
+  "flow_variant_domain": "process"
+ },
+ "travel_short_distance_acceleration": {
+  "label": "Short travel",
+  "category": null,
+  "tooltip": "Acceleration used for short travel moves near external perimeters. Short travels are moves shorter than the 'Retraction minimum travel' distance.\n\nLower values (e.g., 250-500 mm/s²) reduce ringing artifacts on sharp corners without significantly impacting print time.\n\nSet to 0 to disable (uses normal travel acceleration).",
+  "unit": "mm/s²",
+  "type": "coFloats",
+  "min": 0,
+  "max": null,
+  "mode": "comDevelop",
+  "enum_values": null,
+  "enum_labels": null,
+  "default": "250.",
   "nullable": false,
   "flow_variant_domain": "process"
  },

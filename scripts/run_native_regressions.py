@@ -47,7 +47,7 @@ def complete(data, initial):
     if (engine.get('source_commit')!=initial['requested_engine']['source_commit']
             or engine.get('executable')!=str(app/'MacOS/Snapmaker_Orca')
             or engine.get('resources')!=str(app/'Resources')
-            or engine.get('native_version')!='2.4.1'):
+            or engine.get('native_version')!='2.4.3'):
         return False
     if any(not re.fullmatch('[0-9a-f]{64}',engine.get(key,''))
            for key in ('executable_sha256','resources_sha256')):

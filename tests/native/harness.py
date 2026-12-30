@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-COMMIT = '9bf2f18eaff7cc0655cbdeef6a215660085ecb0f'
+COMMIT = '4e2cec3ab81a332c18b27d05e69ddbc63438189a'
 APP = Path('/Applications/Snapmaker Orca.app/Contents')
 NS = 'http://schemas.microsoft.com/3dmanufacturing/core/2015/02'
 
@@ -75,7 +75,7 @@ def feature_moves(observation, name):
 def official_config(engine, scratch):
     from snapmaker_slicer_mcp.presets import Catalog, normalize_filament_profile
     catalog=Catalog(engine,[],scratch/'drafts'); config={}
-    for kind,name in [('printer','Snapmaker U1 (0.4 nozzle)'),('print','0.20mm Standard @Snapmaker U1 (0.4 nozzle)'),('filament','Generic PLA')]:
+    for kind,name in [('printer','Snapmaker U1 (0.4 nozzle)'),('print','0.20mm Standard @Snapmaker U1 (0.4 nozzle)'),('filament','Generic PLA @U1 0.4 nozzle')]:
         profile=catalog.get_preset_config(kind,name)['config']
         if kind=='filament': profile=normalize_filament_profile(profile)
         config.update(profile)
