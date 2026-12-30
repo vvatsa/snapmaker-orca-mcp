@@ -77,7 +77,7 @@ see the [complete coordinate and array example](property-regressions.md#modifier
 - `set_height_range` defines object-relative Z bands in millimeters. Clearing bands preserves an existing continuous profile.
 - `set_layer_height(mode="adaptive", quality=0.5)` generates a profile; quality `0` is finest and `1` coarsest. `mode="reset"` clears both the profile and Z bands.
 
-The adaptive adapter is pinned to source `9bf2f18` and requires millimeter units, uniform nozzle/layer limits and 100% Z shrinkage compensation. Unsupported configurations and incompatible engine bindings fail explicitly.
+The adaptive adapter is pinned to source `4e2cec3` and requires millimeter units, uniform nozzle/layer limits and 100% Z shrinkage compensation. Unsupported configurations and incompatible engine bindings fail explicitly.
 
 ## Preset selection and drafts
 

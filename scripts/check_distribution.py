@@ -14,7 +14,7 @@ def main():
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
         schema = json.loads(archive.read("snapmaker_slicer_mcp/data/settings.json"))
-        assert len(schema) - 1 == 699
+        assert len(schema) - 1 == 706
         assert "snapmaker_slicer_mcp/THIRD_PARTY.md" in names
         assert "snapmaker_slicer_mcp/py.typed" in names
         assert any("LICENSE" in name for name in names)
@@ -25,7 +25,7 @@ def main():
         names = archive.getnames()
         assert not any(name.lower().endswith((".3mf", ".gcode", ".env", ".appimage")) for name in names)
         assert not any("/.temp/" in name or "/.local/" in name or "/runtime/" in name or "/artifacts/" in name or "/secrets/" in name for name in names)
-    print(f"{stem}: wheel and source checked; 699 settings, license and attribution; no models, G-code, runtime or secrets.")
+    print(f"{stem}: wheel and source checked; 706 settings, license and attribution; no models, G-code, runtime or secrets.")
 
 
 if __name__ == "__main__":

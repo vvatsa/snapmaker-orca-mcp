@@ -6,7 +6,7 @@ import runpy
 import pytest
 
 
-PIN = '9bf2f18eaff7cc0655cbdeef6a215660085ecb0f'
+PIN = '4e2cec3ab81a332c18b27d05e69ddbc63438189a'
 
 
 def reporter():
@@ -18,7 +18,7 @@ def evidence(tmp_path, *, commit=PIN, status='pass'):
     path.write_text(json.dumps({
         'status': status,
         'test_source_commit': '1' * 40,
-        'engine': {'source_commit': commit, 'native_version': '2.4.1',
+        'engine': {'source_commit': commit, 'native_version': '2.4.3',
                    'executable_sha256': 'a' * 64, 'resources_sha256': 'b' * 64},
         'cases': {
             'layer_height': {'status': 'pass', 'scope': 'extrusion layer Z spacing'},
@@ -33,7 +33,7 @@ def evidence(tmp_path, *, commit=PIN, status='pass'):
 def test_native_report_attributes_only_explicit_passes_and_keeps_scope(tmp_path):
     result = reporter()(native_report=evidence(tmp_path))
     assert result['native_fixture_passed_properties'] == ['layer_height']
-    assert len(result['missing_native_semantic_coverage']) == 698
+    assert len(result['missing_native_semantic_coverage']) == 705
     assert 'outer_wall_speed' in result['missing_native_semantic_coverage']
     assert result['native_function_cases']['add_modifier']['scope'] == 'inside 20 mm/s, outside 60 mm/s'
     assert result['native_evidence']['test_source_commit'] == '1' * 40
@@ -43,7 +43,7 @@ def test_native_report_attributes_only_explicit_passes_and_keeps_scope(tmp_path)
 def test_failed_or_different_engine_report_cannot_claim_schema_native_coverage(tmp_path, commit, status):
     result = reporter()(native_report=evidence(tmp_path, commit=commit, status=status))
     assert result['native_fixture_passed_properties'] == []
-    assert len(result['missing_native_semantic_coverage']) == 699
+    assert len(result['missing_native_semantic_coverage']) == 706
     assert result['native_evidence']['accepted'] is False
 
 
@@ -68,7 +68,7 @@ def test_http_function_evidence_is_distinct_from_catalog_property_coverage(tmp_p
     result = reporter()(native_report=path)
     assert result['native_function_cases']['mcp_http']['scope'] == 'real HTTP MCP to official engine and command assertions'
     assert result['native_fixture_passed_properties'] == ['layer_height']
-    assert len(result['missing_native_semantic_coverage']) == 698
+    assert len(result['missing_native_semantic_coverage']) == 705
     data['cases']['mcp_http']['status'] = 'not_run'
     path.write_text(json.dumps(data))
     assert 'mcp_http' not in reporter()(native_report=path)['native_function_cases']

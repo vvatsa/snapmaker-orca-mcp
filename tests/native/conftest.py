@@ -20,7 +20,7 @@ def native_engine(tmp_path_factory):
     assert commit==harness.COMMIT, 'Explicit regression expectation update required for a changed source binding'
     engine=Engine(Engine.bind(app/'MacOS/Snapmaker_Orca',commit,app/'Resources'))
     version,build=harness.native_version()
-    assert version=='2.4.1', 'Explicit compatibility update required for a changed native version'
+    assert version=='2.4.3', 'Explicit compatibility update required for a changed native version'
     report=Path(os.environ.get('SNAPMAKER_NATIVE_REPORT',str(tmp_path_factory.getbasetemp()/'native-report.json'))).resolve()
     report.parent.mkdir(parents=True,exist_ok=True)
     identity={**engine.manifest,'native_version':version,'native_build':build}

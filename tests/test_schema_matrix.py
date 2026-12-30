@@ -12,7 +12,7 @@ ROWS = manifest()['cases']
 
 
 def test_schema_population_and_unparsed_are_explicit():
-    assert len(ROWS) == manifest()['count'] == 699
+    assert len(ROWS) == manifest()['count'] == 706
     assert {k: r['type'] for k, r in ROWS.items()} == {k: r['type'] for k, r in load_schema().items()}
     assert len(manifest()['unparsed_keys']) == 91
     assert set(manifest()['unparsed_keys']) <= set(ROWS)
@@ -47,7 +47,7 @@ def test_report_does_not_promote_inventory_or_skips_to_execution(tmp_path):
     inventory = report()
     assert inventory['contract_matrix_executed_passed'] == []
     assert inventory['native_executed_passed_testcases'] == []
-    assert len(inventory['missing_native_semantic_coverage']) == 699
+    assert len(inventory['missing_native_semantic_coverage']) == 706
     evidence = tmp_path / 'results.xml'
     evidence.write_text('''<testsuite>
       <testcase classname="test_schema_matrix" name="test_schema_contract_and_persistence[layer_height]"/>
@@ -61,7 +61,7 @@ def test_report_does_not_promote_inventory_or_skips_to_execution(tmp_path):
     assert observed['contract_matrix_executed_passed'] == ['layer_height']
     assert observed['native_executed_passed_testcases'] == ['tests.native.test_effects.test_wall']
     # Run evidence needs explicit semantic attribution, never substring inference.
-    assert len(observed['missing_native_semantic_coverage']) == 699
+    assert len(observed['missing_native_semantic_coverage']) == 706
 
 
 @pytest.mark.parametrize('scope', ['global', 'object', 'part'])

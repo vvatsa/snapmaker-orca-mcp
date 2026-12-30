@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 
-NATIVE_COMMIT = "9bf2f18eaff7cc0655cbdeef6a215660085ecb0f"
+NATIVE_COMMIT = "4e2cec3ab81a332c18b27d05e69ddbc63438189a"
 REPO = Path(__file__).resolve().parents[1]
 SCHEMA = REPO / "src/snapmaker_slicer_mcp/data/settings.json"
 
@@ -220,7 +220,7 @@ def test_secrets_and_url_credentials_are_redacted_in_arrays_and_raw_config(catal
 def test_schema_is_native_versioned_and_excludes_cli_actions(catalog):
     doc = json.loads(SCHEMA.read_text())
     assert doc["_meta"]["source_commit"] == NATIVE_COMMIT
-    assert doc["_meta"]["source_sha256"] == "da7478708cde8ee6a86a703c4b16717e91558e995d0c6225b2d577ede77616db"
+    assert doc["_meta"]["source_sha256"] == "8f46c73d30ced50bb8d2fe512bbce54e761dee0042b26a1f36f84a334585fad8"
     assert catalog.describe_setting("nozzle_temperature")["type"] == "coInts"
     assert catalog.describe_setting("curr_bed_type")["enum_values"][0] == "Cool Plate"
     assert catalog.describe_setting("filament_retraction_length")["nullable"] is True

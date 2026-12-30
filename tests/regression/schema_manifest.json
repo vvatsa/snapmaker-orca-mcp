@@ -1,7 +1,7 @@
 {
-  "schema_sha256": "2c888d982f774d312996e7bfe4ac0cc7a8844b254998be3a41e7668c06ffb962",
-  "source_commit": "9bf2f18eaff7cc0655cbdeef6a215660085ecb0f",
-  "count": 699,
+  "schema_sha256": "02ab9112066c3467b3b8905a0f3dc43a0925b75147951c4e34bdec1cce27b634",
+  "source_commit": "4e2cec3ab81a332c18b27d05e69ddbc63438189a",
+  "count": 706,
   "unparsed_keys": [
     "absolute_correction",
     "area_fill",
@@ -642,6 +642,32 @@
       ],
       "invalid": {}
     },
+    "cooling_perimeter_transition_distance": {
+      "type": "coFloats",
+      "policy": null,
+      "value": [
+        0,
+        0
+      ],
+      "normalized": [
+        "0",
+        "0"
+      ],
+      "invalid": {}
+    },
+    "cooling_slowdown_logic": {
+      "type": "coEnums",
+      "policy": null,
+      "value": [
+        "uniform_cooling",
+        "consistent_surface"
+      ],
+      "normalized": [
+        "uniform_cooling",
+        "consistent_surface"
+      ],
+      "invalid": {}
+    },
     "cooling_tube_length": {
       "type": "coFloat",
       "policy": null,
@@ -1044,6 +1070,13 @@
       ],
       "invalid": {}
     },
+    "enable_overlap_area_carving": {
+      "type": "coBool",
+      "policy": null,
+      "value": true,
+      "normalized": "1",
+      "invalid": {}
+    },
     "enable_pressure_advance": {
       "type": "coBools",
       "policy": null,
@@ -1134,6 +1167,13 @@
     },
     "exposure_time": {
       "type": "coFloat",
+      "policy": null,
+      "value": 0,
+      "normalized": "0",
+      "invalid": {}
+    },
+    "external_infill_margin": {
+      "type": "coFloatOrPercent",
       "policy": null,
       "value": 0,
       "normalized": "0",
@@ -3939,6 +3979,32 @@
       "normalized": "0",
       "invalid": {}
     },
+    "overhang_threshold_participating_cooling": {
+      "type": "coEnums",
+      "policy": null,
+      "value": [
+        "0%",
+        "100%"
+      ],
+      "normalized": [
+        "0%",
+        "100%"
+      ],
+      "invalid": {}
+    },
+    "overhang_totally_speed": {
+      "type": "coFloatsOrPercents",
+      "policy": null,
+      "value": [
+        0,
+        0
+      ],
+      "normalized": [
+        "0",
+        "0"
+      ],
+      "invalid": {}
+    },
     "pad_around_object": {
       "type": "coBool",
       "policy": null,
@@ -5909,6 +5975,19 @@
       "invalid": {}
     },
     "travel_jerk": {
+      "type": "coFloats",
+      "policy": null,
+      "value": [
+        0,
+        0
+      ],
+      "normalized": [
+        "0",
+        "0"
+      ],
+      "invalid": {}
+    },
+    "travel_short_distance_acceleration": {
       "type": "coFloats",
       "policy": null,
       "value": [

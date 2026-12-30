@@ -158,7 +158,7 @@ def test_fixture_report():
     data.update(engine_run_id=data['run_id'], engine={
         'source_commit': os.environ['SNAPMAKER_NATIVE_COMMIT'],
         'executable': str(app / 'MacOS/Snapmaker_Orca'),
-        'resources': str(app / 'Resources'), 'native_version': '2.4.1',
+        'resources': str(app / 'Resources'), 'native_version': '2.4.3',
         'executable_sha256': 'a' * 64, 'resources_sha256': 'b' * 64})
     data['cases'] = {key: {'status': 'pass', 'run_id': data['run_id']} for key in KEYS}
     path.write_text(json.dumps(data))

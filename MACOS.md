@@ -5,7 +5,7 @@ use the same app bundle and slicing code. A Linux VM, Docker, Xvfb and GPU/MLX
 runtime are not required to execute the macOS CLI.
 
 Use an official build whose exact source commit is known. The adapter and schema
-in this release are pinned to `9bf2f18eaff7cc0655cbdeef6a215660085ecb0f` (2.4.1).
+in this release are pinned to `4e2cec3ab81a332c18b27d05e69ddbc63438189a` (2.4.3).
 Do not label a different installed build with that commit or update it silently.
 Native libraries and `Contents/Resources` must remain beside the executable.
 
@@ -45,7 +45,7 @@ uv sync --frozen
 uv run snapmaker-slicer-mcp --engine /absolute/runtime/engine-macos.json bind-engine \
   --binary "/Applications/Snapmaker Orca.app/Contents/MacOS/Snapmaker_Orca" \
   --resources "/Applications/Snapmaker Orca.app/Contents/Resources" \
-  --commit 9bf2f18eaff7cc0655cbdeef6a215660085ecb0f
+  --commit 4e2cec3ab81a332c18b27d05e69ddbc63438189a
 
 uv run snapmaker-slicer-mcp \
   --engine /absolute/runtime/engine-macos.json \

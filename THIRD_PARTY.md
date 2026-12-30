@@ -27,7 +27,7 @@ The MaxEllis tool design also informed feature names. This adaptation does not i
 
 ## Snapmaker/OrcaSlicer: native engine, schema and fixtures
 
-The native slicer is the separately supplied official [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer), using recorded main commit `9bf2f18eaff7cc0655cbdeef6a215660085ecb0f`. The wrapper does not replace its slicing algorithms or redistribute a native build in the Python wheel.
+The native slicer is the separately supplied official [Snapmaker/OrcaSlicer](https://github.com/Snapmaker/OrcaSlicer), using recorded main commit `4e2cec3ab81a332c18b27d05e69ddbc63438189a`. The wrapper does not replace its slicing algorithms or redistribute a native build in the Python wheel.
 
 `src/snapmaker_slicer_mcp/data/settings.json` is generated from that official source, not from Max Ellis's generated schema. Its metadata records source hashes, the native commit and generator origin. The adaptive profile implementation is ported from pinned native functions; its supported domain and validation limits are documented in [TEST.md](TEST.md).
 
@@ -52,7 +52,7 @@ Run from this standalone repository root. Supply an official Git checkout contai
 uv run python -m snapmaker_slicer_mcp.schema_extract \
   --src /explicit/official/source/src/libslic3r/PrintConfig.cpp \
   --out src/snapmaker_slicer_mcp/data/settings.json \
-  --source-commit 9bf2f18eaff7cc0655cbdeef6a215660085ecb0f
+  --source-commit 4e2cec3ab81a332c18b27d05e69ddbc63438189a
 ```
 
 The generator verifies Git blobs for `PrintConfig.cpp`, `PrintConfig.hpp`, `ProjectSchemaVersion.cpp` and `version.inc` against the declared commit. No old fork checkout is required. It includes native dynamic limits, nullable overrides, flow-variant keys/constants and the project schema key; CLI flags and G-code placeholders are excluded.

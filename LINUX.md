@@ -1,5 +1,9 @@
 # Linux and Docker deployment
 
+> The adapter and setting catalog are now pinned to Snapmaker Orca 2.4.3. The Linux
+> steps below record the earlier 2.4.1 runtime, which has not been revalidated against
+> this pin; adaptive layer height refuses that engine.
+
 Run the official Snapmaker Orca native CLI behind Snapmaker Orca MCP, without starting a desktop GUI, display server, Xvfb or VNC. This repository builds the Python service image from a separately supplied native bundle.
 
 Version **0.4.0** adds authenticated REST at `/api/v1` to the same HTTP listener as `/mcp`, sharing the engine, native lock and cache. Use one shared HTTP deployment for apps and agents; see [REST usage](docs/rest.md). The native bundle remains unchanged. A local directory used for runtime/data is an installation directory, not a second code repository.

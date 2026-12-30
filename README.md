@@ -18,7 +18,7 @@ This is an independent community project, not an official Snapmaker product.
 |---|---|
 | This MCP package | **0.4.0**; branch improvements are unreleased until published |
 | Native slicer | **Snapmaker Orca is required**, with its matching libraries and resources; the engine is not bundled with this Python package |
-| Pinned adapter and setting catalog | **Snapmaker Orca 2.4.1**, official source commit `9bf2f18eaff7cc0655cbdeef6a215660085ecb0f` |
+| Pinned adapter and setting catalog | **Snapmaker Orca 2.4.3**, official source commit `4e2cec3ab81a332c18b27d05e69ddbc63438189a` |
 | Direct macOS slicing | Installed Snapmaker Orca + this repository's Bash script; Bash and system utilities are supplied by macOS |
 | MCP / REST | The same installed slicer + **Python 3.11+**, the project dependencies and MCP client configuration; the commands below use **uv** |
 | Python transport framework | **FastMCP 4.1.3**, with the MCP SDK v2; public tool/resource and REST contracts are regression-tested |
@@ -88,7 +88,7 @@ also run **natively on macOS**, calling the same installed slicer executable.
 
 The optional Python service is version **0.4.0**. Its configuration schema and
 advanced adapter are pinned to official source commit
-`9bf2f18eaff7cc0655cbdeef6a215660085ecb0f` (2.4.1). Binding records executable
+`4e2cec3ab81a332c18b27d05e69ddbc63438189a` (2.4.3). Binding records executable
 and resource hashes; updates require an explicit new binding and validation.
 The Bash launcher follows the app selected by the operator.
 
@@ -98,7 +98,7 @@ uv sync --frozen
 uv run snapmaker-slicer-mcp --engine /absolute/runtime/engine.json bind-engine \
   --binary "/Applications/Snapmaker Orca.app/Contents/MacOS/Snapmaker_Orca" \
   --resources "/Applications/Snapmaker Orca.app/Contents/Resources" \
-  --commit 9bf2f18eaff7cc0655cbdeef6a215660085ecb0f
+  --commit 4e2cec3ab81a332c18b27d05e69ddbc63438189a
 
 uv run snapmaker-slicer-mcp --engine /absolute/runtime/engine.json \
   --artifacts /absolute/artifacts serve --no-update-check
@@ -115,7 +115,7 @@ engine download/update is included.
 
 Use `load_model` → `set_config` / `edit_project` → `slice_project` to edit a
 private 3MF revision and regenerate G-code. Re-slice after every change.
-The catalog contains **699 extracted settings**; **91 of those keys
+The catalog contains **706 extracted settings**; **91 of those keys
 lack extracted label/tooltip documentation**. Type validation, saved-3MF persistence and native G-code
 effects are separate checks. See [property regressions](docs/property-regressions.md)
 for named cases, upgrade checks and the coverage gaps.
